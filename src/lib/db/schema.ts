@@ -11,6 +11,13 @@ export interface ReadingSettings {
   theme: ThemeName;
 }
 
+export interface DocumentRecord {
+  id: string;
+  title: string;
+  text: string;
+  createdAt: number;
+}
+
 export const defaultSettings: ReadingSettings = {
   id: "reading",
   font: "atkinson",

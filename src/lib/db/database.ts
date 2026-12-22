@@ -1,8 +1,9 @@
 import Dexie, { type EntityTable } from "dexie";
-import type { ReadingSettings } from "./schema";
+import type { DocumentRecord, ReadingSettings } from "./schema";
 
 export class ReadingDatabase extends Dexie {
   settings!: EntityTable<ReadingSettings, "id">;
+  documents!: EntityTable<DocumentRecord, "id">;
 
   constructor() {
     super("dyslexia-reading-assistant");
