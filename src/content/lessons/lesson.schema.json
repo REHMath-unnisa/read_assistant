@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phonics lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "stage", "title", "reviewed", "focus", "patterns", "wordBank", "activities"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "stage": {"type": "integer", "minimum": 1, "maximum": 8},
+    "title": {"type": "string", "minLength": 1},
+    "reviewed": {"const": false},
+    "focus": {"type": "string", "minLength": 1},
+    "patterns": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "wordBank": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z]+$"}
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "prompt", "grapheme", "soundClip", "choices", "answer"],
+          "properties": {
+            "type": {"const": "sound-letter"},
+            "prompt": {"type": "string", "minLength": 1},
+            "grapheme": {"type": "string", "minLength": 1},
+            "soundClip": {"$ref": "#/$defs/audioFile"},
+            "choices": {"$ref": "#/$defs/choices"},
+            "answer": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "prompt", "sounds", "choices", "answer"],
+          "properties": {
+            "type": {"const": "blend-word"},
+            "prompt": {"type": "string", "minLength": 1},
+            "sounds": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+            "choices": {"$ref": "#/$defs/choices"},
+            "answer": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "prompt", "tiles", "answer"],
+          "properties": {
+            "type": {"const": "build-word"},
+            "prompt": {"type": "string", "minLength": 1},
+            "tiles": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+            "answer": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "prompt", "audioFile", "answer"],
+          "properties": {
+            "type": {"const": "dictation"},
+            "prompt": {"type": "string", "minLength": 1},
+            "audioFile": {"$ref": "#/$defs/audioFile"},
+            "answer": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "prompt", "sentence"],
+          "properties": {
+            "type": {"const": "decodable-sentence"},
+            "prompt": {"type": "string", "minLength": 1},
+            "sentence": {"type": "string", "minLength": 1}
+          }
+        }
+      ]}
+    }
+  },
+  "$defs": {
+    "audioFile": {"type": "string", "pattern": "^[a-z0-9-]+\\.wav$"},
+    "choices": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

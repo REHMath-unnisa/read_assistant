@@ -1,0 +1,16 @@
+{
+  "id": "syllable-types",
+  "stage": 7,
+  "title": "Syllable types",
+  "reviewed": false,
+  "focus": "Notice syllable parts in longer words.",
+  "patterns": ["closed", "open", "silent-e", "vowel-team", "r-controlled"],
+  "wordBank": ["sunset", "rabbit", "music", "robot", "sunshine"],
+  "activities": [
+    {"type":"sound-letter","prompt":"Listen to the long o sound. Which syllable can end with this sound?","grapheme":"open o","soundClip":"sound-open-syllable.wav","choices":["open o","short a","sh"],"answer":"open o"},
+    {"type":"blend-word","prompt":"Blend the two parts sun and set.","sounds":["sun","set"],"choices":["sunset","rabbit","music"],"answer":"sunset"},
+    {"type":"build-word","prompt":"Build the word sunset.","tiles":["sun","set"],"answer":"sunset"},
+    {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-sunset.wav","answer":"sunset"},
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"The rabbit is in the sunset."}
+  ]
+}

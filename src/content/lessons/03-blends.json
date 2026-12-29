@@ -1,0 +1,16 @@
+{
+  "id": "consonant-blends",
+  "stage": 3,
+  "title": "Consonant blends",
+  "reviewed": false,
+  "focus": "Blend consonant sounds that stay distinct.",
+  "patterns": ["bl", "cl", "fl", "gr", "st", "tr"],
+  "wordBank": ["black", "clap", "flag", "grab", "stop", "step", "trip", "grin"],
+  "activities": [
+    {"type":"sound-letter","prompt":"Listen. Which letters begin with these blended sounds?","grapheme":"st","soundClip":"sound-st-blend.wav","choices":["st","sh","ch"],"answer":"st"},
+    {"type":"blend-word","prompt":"Blend /s/ /t/ /o/ /p/.","sounds":["/s/","/t/","/o/","/p/"],"choices":["stop","ship","cat"],"answer":"stop"},
+    {"type":"build-word","prompt":"Build the word clap.","tiles":["c","l","a","p"],"answer":"clap"},
+    {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-stop.wav","answer":"stop"},
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"I can clap and stop."}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "short-vowels-cvc",
+  "stage": 1,
+  "title": "Short vowels and CVC words",
+  "reviewed": false,
+  "focus": "Read and build short-vowel consonant-vowel-consonant words.",
+  "patterns": ["short a", "short e", "short i", "short o", "short u", "CVC"],
+  "wordBank": ["cat", "mat", "sat", "pin", "sit", "dog", "log", "hen", "red", "sun", "bug"],
+  "activities": [
+    {"type":"sound-letter","prompt":"Listen. Which letter spells this sound?","grapheme":"a","soundClip":"sound-short-a.wav","choices":["a","i","o"],"answer":"a"},
+    {"type":"blend-word","prompt":"Blend the sounds /c/ /a/ /t/.","sounds":["/c/","/a/","/t/"],"choices":["cat","dog","sun"],"answer":"cat"},
+    {"type":"build-word","prompt":"Build the word mat.","tiles":["m","a","t"],"answer":"mat"},
+    {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-cat.wav","answer":"cat"},
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"The cat sat."}
+  ]
+}

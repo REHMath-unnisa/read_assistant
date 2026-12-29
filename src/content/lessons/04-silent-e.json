@@ -1,0 +1,16 @@
+{
+  "id": "silent-e",
+  "stage": 4,
+  "title": "Silent e",
+  "reviewed": false,
+  "focus": "Notice how a final e can change a vowel sound.",
+  "patterns": ["a_e", "i_e", "o_e", "u_e"],
+  "wordBank": ["make", "cake", "bike", "mine", "home", "those", "cute"],
+  "activities": [
+    {"type":"sound-letter","prompt":"Listen to the long a sound. Which pattern can spell it?","grapheme":"a_e","soundClip":"sound-silent-e-long-a.wav","choices":["a_e","sh","st"],"answer":"a_e"},
+    {"type":"blend-word","prompt":"Blend /m/ /ā/ /k/.","sounds":["/m/","/ā/","/k/"],"choices":["make","mat","ship"],"answer":"make"},
+    {"type":"build-word","prompt":"Build the word cake.","tiles":["c","a","k","e"],"answer":"cake"},
+    {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-make.wav","answer":"make"},
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"I can make a cake."}
+  ]
+}

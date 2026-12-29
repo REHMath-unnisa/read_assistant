@@ -1,0 +1,16 @@
+{
+  "id": "r-controlled-vowels",
+  "stage": 6,
+  "title": "R-controlled vowels",
+  "reviewed": false,
+  "focus": "Read vowel patterns followed by r.",
+  "patterns": ["ar", "or", "er", "ir", "ur"],
+  "wordBank": ["farm", "barn", "storm", "shirt", "turn", "fern", "start"],
+  "activities": [
+    {"type":"sound-letter","prompt":"Listen. Which letters spell this sound?","grapheme":"ar","soundClip":"sound-ar-controlled.wav","choices":["ar","ee","a_e"],"answer":"ar"},
+    {"type":"blend-word","prompt":"Blend /f/ /ar/ /m/.","sounds":["/f/","/ar/","/m/"],"choices":["farm","fish","flag"],"answer":"farm"},
+    {"type":"build-word","prompt":"Build the word barn.","tiles":["b","ar","n"],"answer":"barn"},
+    {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-farm.wav","answer":"farm"},
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"The farm has a red barn."}
+  ]
+}

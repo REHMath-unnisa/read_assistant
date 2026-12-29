@@ -1,0 +1,16 @@
+{
+  "id": "vowel-teams",
+  "stage": 5,
+  "title": "Vowel teams",
+  "reviewed": false,
+  "focus": "Read common vowel teams in words.",
+  "patterns": ["ai", "ay", "ee", "ea", "oa"],
+  "wordBank": ["rain", "day", "green", "seed", "tree", "keep", "boat", "team"],
+  "activities": [
+    {"type":"sound-letter","prompt":"Listen. Which letters spell this long e sound?","grapheme":"ee","soundClip":"sound-ee-team.wav","choices":["ee","ai","oa"],"answer":"ee"},
+    {"type":"blend-word","prompt":"Blend /gr/ /ee/ /n/.","sounds":["/gr/","/ee/","/n/"],"choices":["green","grab","ship"],"answer":"green"},
+    {"type":"build-word","prompt":"Build the word seed.","tiles":["s","ee","d"],"answer":"seed"},
+    {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-green.wav","answer":"green"},
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"We see a green tree."}
+  ]
+}

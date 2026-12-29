@@ -18,6 +18,23 @@ export interface DocumentRecord {
   createdAt: number;
 }
 
+export interface LessonProgressRecord {
+  lessonId: string;
+  attempts: number;
+  correct: number;
+  lastSeen: number;
+}
+
+export interface ReviewItemRecord {
+  id: string;
+  lessonId: string;
+  prompt: string;
+  answer: string;
+  audioFile?: string;
+  box: 1 | 2 | 3 | 4 | 5;
+  dueAt: number;
+}
+
 export const defaultSettings: ReadingSettings = {
   id: "reading",
   font: "atkinson",
