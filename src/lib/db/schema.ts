@@ -25,14 +25,24 @@ export interface LessonProgressRecord {
   lastSeen: number;
 }
 
+export interface LessonRecordingRecord {
+  id: string;
+  lessonId: string;
+  activityId: string;
+  audio: Blob;
+  updatedAt: number;
+}
+
 export interface ReviewItemRecord {
   id: string;
   lessonId: string;
+  activityId: string;
+  questionId: string;
   prompt: string;
   answer: string;
+  choices?: string[];
   audioFile?: string;
-  box: 1 | 2 | 3 | 4 | 5;
-  dueAt: number;
+  wrongCount: number;
 }
 
 export const defaultSettings: ReadingSettings = {

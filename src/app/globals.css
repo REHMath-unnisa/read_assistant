@@ -90,8 +90,15 @@ html[data-focus-mode="true"] .site-main { padding-top:1rem; }
 .lesson-note { border-left:4px solid var(--accent); padding-left:.65rem; }
 .lesson-link { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:.5rem .75rem; border:2px solid var(--border); border-radius:8px; background:var(--surface); font-weight:700; }
 .review-section { margin-top:2rem; }
+.review-stage-list { display:grid; gap:1rem; }
+.review-stage-card { min-width:0; border:2px solid var(--border); border-radius:12px; background:var(--surface); }
+.review-stage-summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:52px; padding:.75rem 1rem; cursor:pointer; }
+.review-stage-summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.review-stage-card > .review-list { padding:0 1rem 1rem; }
 .review-list { display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
 .review-card { max-width:70ch; }
+.review-question { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.review-count-badge { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; min-width:2rem; min-height:2rem; border:2px solid var(--border); border-radius:999px; padding:.15rem .45rem; font-weight:700; }
 .review-card input,.dictation-form input { display:block; width:100%; max-width:32rem; min-height:44px; margin:.35rem 0 .75rem; padding:.5rem; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--foreground); }
 .review-card button,.activity-card button,.lesson-actions button,.dictation-form button { min-height:44px; padding:.5rem .75rem; border:2px solid var(--border); border-radius:8px; background:var(--surface); color:var(--foreground); cursor:pointer; }
 .lesson-player { max-width:760px; margin:0 auto; }
@@ -108,8 +115,14 @@ html[data-focus-mode="true"] .site-main { padding-top:1rem; }
 .clip-control button { min-height:44px; }
 .clip-control [role="status"] { max-width:60ch; }
 .lesson-feedback { margin-top:1rem; padding:.65rem; border:2px solid var(--border); border-radius:8px; }
+.recording-actions,.speech-consent,.speech-progress { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin:.75rem 0; }
+.recording-actions audio { display:none; }
+.word-check { max-width:70ch; padding-left:1.5rem; }
+.word-check li { margin:.4rem 0; }
+.speech-progress progress { width:min(100%,32rem); min-height:1rem; }
 .next-activity { margin-top:1rem; }
 .lesson-complete { max-width:760px; }
 @media (max-width:700px) { .site-header { align-items:flex-start; flex-direction:column; } .choice-grid,.settings-grid { grid-template-columns:1fr; } .choice-card { min-height:140px; } }
 @media (max-width:700px) { .reader-layout,.lesson-list { grid-template-columns:1fr; } }
+@media (max-width:420px) { .review-stage-summary { align-items:flex-start; flex-direction:column; gap:.25rem; } .review-stage-card > .review-list { padding-right:.6rem; padding-left:.6rem; } }
 @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }

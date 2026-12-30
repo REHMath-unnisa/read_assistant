@@ -9,8 +9,8 @@
   "activities": [
     {"type":"sound-letter","prompt":"Listen to the long a sound. Which pattern can spell it?","grapheme":"a_e","soundClip":"sound-silent-e-long-a.wav","choices":["a_e","sh","st"],"answer":"a_e"},
     {"type":"blend-word","prompt":"Blend /m/ /ā/ /k/.","sounds":["/m/","/ā/","/k/"],"choices":["make","mat","ship"],"answer":"make"},
-    {"type":"build-word","prompt":"Build the word cake.","tiles":["c","a","k","e"],"answer":"cake"},
+    {"type":"build-word","prompt":"Build the word.","tiles":["m","a","k","e"],"audioFile":"word-make.wav","answer":"make"},
     {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-make.wav","answer":"make"},
-    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"I can make a cake."}
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud.","sentence":"I can make a cake."}
   ]
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { lessonCatalog, lessons } from "@/content/lessons";
-import { listDueReviewItems, listLessonProgress } from "@/lib/db/lessons";
+import { listLessonProgress, listReviewItems } from "@/lib/db/lessons";
 import type { LessonProgressRecord, ReviewItemRecord } from "@/lib/db/schema";
 import { ReviewQueue } from "@/components/lesson/review-queue";
 
@@ -16,7 +16,7 @@ export default function LearnPage() {
     try {
       const [nextProgress, nextReviews] = await Promise.all([
         listLessonProgress(),
-        listDueReviewItems(),
+        listReviewItems(),
       ]);
       setProgress(nextProgress);
       setReviews(nextReviews);

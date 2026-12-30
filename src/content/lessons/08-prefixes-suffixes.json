@@ -9,8 +9,8 @@
   "activities": [
     {"type":"sound-letter","prompt":"Listen to this word part. Which letters spell it?","grapheme":"un-","soundClip":"sound-prefix-un.wav","choices":["un-","re-","-ful"],"answer":"un-"},
     {"type":"blend-word","prompt":"Join re and read to make a word.","sounds":["re","read"],"choices":["reread","unhappy","kindness"],"answer":"reread"},
-    {"type":"build-word","prompt":"Build the word unhappy.","tiles":["un","happy"],"answer":"unhappy"},
+    {"type":"build-word","prompt":"Build the word.","tiles":["un","happy"],"audioFile":"word-unhappy.wav","answer":"unhappy"},
     {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-unhappy.wav","answer":"unhappy"},
-    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"I reread the helpful note."}
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud.","sentence":"I reread the helpful note."}
   ]
 }

@@ -20,6 +20,7 @@ export type LessonActivity =
       type: "build-word";
       prompt: string;
       tiles: string[];
+    audioFile: string;
       answer: string;
     }
   | {
@@ -97,9 +98,10 @@ function isActivity(value: unknown): LessonActivity | null {
         ? activity as LessonActivity
         : null;
     case "build-word":
-      return hasOnlyKeys(activity, ["type", "prompt", "tiles", "answer"]) &&
+      return hasOnlyKeys(activity, ["type", "prompt", "tiles", "audioFile", "answer"]) &&
         isStringArray(activity.tiles) &&
         activity.tiles.length >= 2 &&
+        isAudioFile(activity.audioFile) &&
         isString(activity.answer) &&
         activity.tiles.join("") === activity.answer
         ? activity as LessonActivity

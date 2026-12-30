@@ -25,6 +25,8 @@ The production site is exported as static files in `out/`.
 
 The app keeps student text, recordings and progress on the device. It has no backend or remote AI service.
 
+Activity 5 speech checking is temporarily disabled. Learners can record and play back their reading, then continue without scoring. The on-device checker code remains in the project for later.
+
 ## Project layout
 
 - `src/app`: pages

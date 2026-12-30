@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-export function AudioClipButton({ fileName }: { fileName: string }) {
+export function AudioClipButton({ fileName, label = "Play recorded sound" }: { fileName: string; label?: string }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [message, setMessage] = useState("");
 
@@ -25,7 +25,7 @@ export function AudioClipButton({ fileName }: { fileName: string }) {
   return (
     <div className="clip-control">
       <button type="button" onClick={() => void playClip()}>
-        <span aria-hidden="true">▶</span> Play recorded sound
+        <span aria-hidden="true">▶</span> {label}
       </button>
       <audio
         ref={audio}

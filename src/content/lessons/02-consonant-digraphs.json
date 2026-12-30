@@ -9,8 +9,8 @@
   "activities": [
     {"type":"sound-letter","prompt":"Listen. Which letters spell this sound?","grapheme":"sh","soundClip":"sound-sh.wav","choices":["sh","ch","th"],"answer":"sh"},
     {"type":"blend-word","prompt":"Blend the sounds /sh/ /i/ /p/.","sounds":["/sh/","/i/","/p/"],"choices":["ship","chat","duck"],"answer":"ship"},
-    {"type":"build-word","prompt":"Build the word fish.","tiles":["f","i","sh"],"answer":"fish"},
+    {"type":"build-word","prompt":"Build the word.","tiles":["sh","i","p"],"audioFile":"word-ship.wav","answer":"ship"},
     {"type":"dictation","prompt":"Listen to the word, then spell it.","audioFile":"word-ship.wav","answer":"ship"},
-    {"type":"decodable-sentence","prompt":"Read this sentence aloud or silently.","sentence":"The ship is in the shop."}
+    {"type":"decodable-sentence","prompt":"Read this sentence aloud.","sentence":"The ship is in the shop."}
   ]
 }

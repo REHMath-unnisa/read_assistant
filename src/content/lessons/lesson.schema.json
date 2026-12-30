@@ -49,11 +49,12 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["type", "prompt", "tiles", "answer"],
+          "required": ["type", "prompt", "tiles", "audioFile", "answer"],
           "properties": {
             "type": {"const": "build-word"},
             "prompt": {"type": "string", "minLength": 1},
             "tiles": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+            "audioFile": {"$ref": "#/$defs/audioFile"},
             "answer": {"type": "string", "minLength": 1}
           }
         },

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AudioClipButton } from "./audio-clip-button";
+import { lessons } from "@/content/lessons";
 import { answerReviewItem } from "@/lib/db/lessons";
+import { groupReviewItemsByStage, reviewActivityLabel } from "@/lib/lessons/review-schedule";
 import type { ReviewItemRecord } from "@/lib/db/schema";
+import { LessonPlayer } from "./lesson-player";
 
 export function ReviewQueue({
   items,
@@ -12,49 +14,63 @@ export function ReviewQueue({
   items: ReviewItemRecord[];
   onChanged: () => Promise<void>;
 }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
+  const stages = lessons.map(({ id, stage, title }) => ({ lessonId: id, stage, title }));
+  const groups = groupReviewItemsByStage(items, stages);
 
-  async function submit(item: ReviewItemRecord) {
-    const answer = answers[item.id] ?? "";
-    if (!answer.trim()) {
-      setMessage("Type an answer first.");
+  async function submit(item: ReviewItemRecord, answer: string) {
+    const correct = await answerReviewItem(item.id, answer);
+    if (correct === null) {
+      setMessage("This item is no longer on the review list.");
+      await onChanged();
       return;
     }
-    try {
-      const correct = await answerReviewItem(item.id, answer);
-      setMessage(correct ? "That is right. This item is scheduled for later." : "Not yet. The item is ready to try again.");
-      if (correct) setAnswers((current) => ({ ...current, [item.id]: "" }));
-      await onChanged();
-    } catch {
-      setMessage("The review answer could not be saved on this device.");
-    }
+    setMessage(correct ? "That is right. The missed count went down by one." : "Not quite. The missed count went up by one.");
+    await onChanged();
   }
 
   return (
     <section className="review-section" aria-labelledby="review-heading">
       <h2 id="review-heading">Review items</h2>
-      {items.length === 0 ? (
-        <p>No review items are due. Missed lesson items are ready to practise right away.</p>
+      {groups.length === 0 ? (
+        <p>Nothing needs review right now. You can practise any lesson at any time.</p>
       ) : (
-        <ul className="review-list">
-          {items.map((item) => (
-            <li className="review-card" key={item.id}>
-              <p>{item.prompt}</p>
-              {item.audioFile && <AudioClipButton fileName={item.audioFile} />}
-              <label htmlFor={`review-${item.id}`}>Your answer</label>
-              <input
-                id={`review-${item.id}`}
-                value={answers[item.id] ?? ""}
-                onChange={(event) => setAnswers((current) => ({ ...current, [item.id]: event.target.value }))}
-              />
-              <p>Review box {item.box} of 5</p>
-              <button type="button" onClick={() => void submit(item)}>
-                <span aria-hidden="true">✓</span> Check answer
-              </button>
-            </li>
+        <div className="review-stage-list">
+          {groups.map((group) => (
+            <details className="review-stage-card" key={group.stage}>
+              <summary className="review-stage-summary">
+                <span><strong>Stage {group.stage}:</strong> {group.title}</span>
+                <span>{group.items.length} question{group.items.length === 1 ? "" : "s"}</span>
+              </summary>
+              <ul className="review-list">
+                {group.items.map((item) => {
+                  const lesson = lessons.find((candidate) => candidate.id === item.lessonId);
+                  const activityIndex = lesson?.activities.findIndex((candidate) => candidate.type === item.activityId) ?? -1;
+                  const activity = lesson?.activities[activityIndex];
+                  if (!lesson || !activity || activityIndex < 0) return null;
+
+                  return (
+                    <li className="review-card" key={`${item.id}:${item.wrongCount}`}>
+                      <p className="review-question">
+                        <strong>Activity {activityIndex + 1}: {reviewActivityLabel(activity)}</strong>
+                        {item.wrongCount > 2 && (
+                          <span className="review-count-badge" aria-label={`Missed ${item.wrongCount} times`}>
+                            {item.wrongCount}
+                          </span>
+                        )}
+                      </p>
+                      <LessonPlayer
+                        lesson={lesson}
+                        reviewItem={item}
+                        onReviewAnswer={(answer) => submit(item, answer)}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
           ))}
-        </ul>
+        </div>
       )}
       {message && <p role="status" aria-live="polite">{message}</p>}
     </section>
